@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Farm Login</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #e8f5e9;
+    margin: 0;
+    padding: 0;
+}
+
+.hidden {
+    display: none;
+}
+
+/* LOGIN PAGE */
+.login-container {
+    width: 350px;
+    margin: 120px auto;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.login-container h2 {
+    color: #1b5e20;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #aaa;
+}
+
+button {
+    background: #2e7d32;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #1b5e20;
+}
+
+/* DASHBOARD PAGE */
+.header {
+    background: #2e7d32;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-size: 26px;
+}
+
+.dashboard-container {
+    width: 90%;
+    margin: auto;
+    margin-top: 20px;
+}
+
+.selector-box {
+    background: white;
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.15);
+}
+
+.sensor-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.box {
+    background: white;
+    padding: 18px;
+    border-radius: 10px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.15);
+}
+
+.box h2 {
+    color: #1b5e20;
+}
+
+.value {
+    font-size: 35px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 30px;
+    padding: 10px;
+    font-size: 18px;
+    color: #1b5e20;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage" class="login-container">
+    <h2>🌾 Smart Farm Login</h2>
+    <input id="username" type="text" placeholder="Enter Username">
+    <input id="password" type="password" placeholder="Enter Password">
+    <button onclick="login()">Login</button>
+</div>
+
+<!-- DASHBOARD PAGE -->
+<div id="dashboardPage" class="hidden">
+    <div class="header">🌾 Smart Agriculture Monitoring Dashboard</div>
+
+    <div class="dashboard-container">
+
+        <div class="selector-box">
+            <h3>Select Farm Location:</h3>
+            <select id="locationSelect" onchange="changeLocation()">
+                <option>Ahmedabad</option>
+                <option>Rajkot</option>
+                <option>Surat</option>
+                <option>Vadodara</option>
+                <option>Anand</option>
+            </select>
+
+            <p style="margin-top:10px; color:#1b5e20;">
+                Showing live data for: <b id="currentLocation">Ahmedabad</b>
+            </p>
+        </div>
+
+        <div class="sensor-grid">
+            <div class="box">
+                <h2>Soil Moisture</h2>
+                <div class="value" id="moistureValue">--%</div>
+            </div>
+
+            <div class="box">
+                <h2>Temperature</h2>
+                <div class="value" id="tempValue">--°C</div>
+            </div>
+
+            <div class="box">
+                <h2>Humidity</h2>
+                <div class="value" id="humidityValue">--%</div>
+            </div>
+
+            <div class="box">
+                <h2>Water Tank Level</h2>
+                <div class="value" id="waterValue">--%</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        Presented By: <b>Annoy Dewan</b> and <b>Prottoy Dewan</b>
+    </div>
+</div>
+
+
+<script>
+// LOGIN
+function login() {
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+
+    if (user.trim() === "" || pass.trim() === "") {
+        alert("Please enter username and password.");
+        return;
+    }
+
+    // SIMPLE FAKE LOGIN
+    document.getElementById("loginPage").classList.add("hidden");
+    document.getElementById("dashboardPage").classList.remove("hidden");
+}
+
+// CHANGE LOCATION
+function changeLocation() {
+    let loc = document.getElementById("locationSelect").value;
+    document.getElementById("currentLocation").innerText = loc;
+}
+
+// SENSOR VALUE UPDATES
+function updateValues() {
+    document.getElementById("moistureValue").innerHTML = 
+        (Math.floor(Math.random() * 40) + 30) + "%";
+
+    document.getElementById("tempValue").innerHTML = 
+        (Math.floor(Math.random() * 12) + 22) + "°C";
+
+    document.getElementById("humidityValue").innerHTML = 
+        (Math.floor(Math.random() * 30) + 40) + "%";
+
+    document.getElementById("waterValue").innerHTML = 
+        (Math.floor(Math.random() * 50) + 30) + "%";
+}
+
+setInterval(updateValues, 2000);
+updateValues();
+</script>
+
+</body>
+</html>
