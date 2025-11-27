@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Farm Dashboard</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #e8f5e9;
+    margin: 0;
+    padding: 0;
+}
+
+.header {
+    background: #2e7d32;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-size: 26px;
+}
+
+.container {
+    width: 90%;
+    margin: auto;
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.box {
+    background: white;
+    padding: 18px;
+    border-radius: 10px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.15);
+}
+
+.box h2 {
+    color: #1b5e20;
+}
+
+.value {
+    font-size: 35px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.qr-box {
+    text-align: center;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 30px;
+    padding: 10px;
+    font-size: 18px;
+    color: #1b5e20;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">🌾 Smart Agriculture Monitoring Dashboard</div>
+
+<div class="container">
+
+    <div class="box">
+        <h2>Soil Moisture</h2>
+        <div class="value" id="moistureValue">--%</div>
+    </div>
+
+    <div class="box">
+        <h2>Temperature</h2>
+        <div class="value" id="tempValue">--°C</div>
+    </div>
+
+    <div class="box">
+        <h2>Humidity</h2>
+        <div class="value" id="humidityValue">--%</div>
+    </div>
+
+    <div class="box">
+        <h2>Water Tank Level</h2>
+        <div class="value" id="waterValue">--%</div>
+    </div>
+
+    <div class="box qr-box">
+        <h2>Scan to View Dashboard</h2>
+        <img id="qrImage" width="180">
+    </div>
+
+</div>
+
+<div class="footer">
+Presented By: <b>Annoy Dewan</b> and <b>Prottoy Dewan</b>
+</div>
+
+<script>
+// AUTO-GENERATE QR CODE (always visible)
+document.getElementById("qrImage").src =
+"https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=SmartFarmDashboard";
+
+// FUNCTION TO GENERATE REAL-TIME RANDOM SENSOR VALUES
+function updateValues() {
+    document.getElementById("moistureValue").innerHTML = 
+        (Math.floor(Math.random() * 40) + 30) + "%";
+
+    document.getElementById("tempValue").innerHTML = 
+        (Math.floor(Math.random() * 12) + 22) + "°C";
+
+    document.getElementById("humidityValue").innerHTML = 
+        (Math.floor(Math.random() * 30) + 40) + "%";
+
+    document.getElementById("waterValue").innerHTML = 
+        (Math.floor(Math.random() * 50) + 30) + "%";
+}
+
+// Update every 2 seconds
+setInterval(updateValues, 2000);
+updateValues();
+</script>
+
+</body>
+</html>
